@@ -5,7 +5,6 @@
 *.ip_user_files/
 *.runs/
 *.gen/
-*.srcs/
 *.sim/
 
 # Loguri si fisiere temporare
