@@ -47,8 +47,11 @@ end fp_alu;
 architecture Behavioral of fp_alu is
 signal res_addsubb: std_logic_vector(31 downto 0);
 signal res_mul: std_logic_vector(31 downto 0);
-signal next_result: std_logic_vector(31 downto 0);
+signal res_div: std_logic_vector(31 downto 0);
 
+
+signal start_div, done_div: std_logic; 
+signal busy: std_logic;
 component fp_addsub is
   Port ( a: in std_logic_vector(31 downto 0);
          b: in std_logic_vector(31 downto 0);
@@ -65,19 +68,22 @@ component fp_mul is
    );
 end component;
 
+component fp_div is
+  Port (clk: in std_logic;  
+        rst: in std_logic; 
+        start: in std_logic; 
+        a: in std_logic_vector(31 downto 0);
+        b: in std_logic_vector(31 downto 0); 
+        res: out std_logic_vector(31 downto 0); 
+        done: out std_logic
+   );
+end component;
 begin
 c1: fp_addsub port map(a,b,op(0),res_addsubb);
 c2: fp_mul port map(a,b,res_mul);
+c3: fp_div port map(clk,rst,start_div,a,b,res_div,done_div);
 
-process(op,res_addsubb,res_mul)
-begin
-    case op is 
-        when "00" => next_result <= res_addsubb;
-        when "01" => next_result <= res_addsubb;
-        when "10" => next_result <= res_mul;
-        when others => next_result <= x"7FC00000";
-    end case;         
-end process;
+start_div <= start when op = "11" and busy = '0' else '0';
 
 process(clk)
     begin
@@ -85,11 +91,23 @@ process(clk)
             if rst = '1' then
                 result <= (others => '0');
                 done <= '0';
+                busy <= '0';
             else
                 done <= '0';
-                if start = '1' then
-                    result <= next_result;
-                    done <= '1';
+                if busy = '1' then
+                    if done_div = '1' then
+                        result <= res_div;
+                        done <= '1';
+                        busy <= '0';
+                    end if;
+                elsif start = '1' then
+                     case op is 
+                        when "00" => result <= res_addsubb; done <= '1';
+                        when "01" => result <= res_addsubb; done <= '1';
+                        when "10" => result <= res_mul; done <= '1';
+                        when "11" => busy <= '1';
+                        when others => result <= x"7FC00000";
+                end case;    
                 end if;
          end if;
       end if;
