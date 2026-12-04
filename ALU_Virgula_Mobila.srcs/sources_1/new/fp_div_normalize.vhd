@@ -82,8 +82,9 @@ begin
     
     if e <= 0 then
         is_zero <= '1';
-    elsif e>255 then
+    elsif e>=255 then
         is_inf <= '1';
+        exp_out <= x"FF";
     else
         exp_out <= std_logic_vector(to_unsigned(e,8));
         mant_out <= mant_round;

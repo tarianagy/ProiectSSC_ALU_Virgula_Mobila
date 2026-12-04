@@ -196,7 +196,7 @@ process(sign_a,sign_b,op,zero_a,zero_b,inf_a,inf_b,nan_a,nan_b,sign_big, exp_nor
             sign_final <= '0';
             
         elsif carry_round = '1'and zero_norm = '0' and inf_norm = '0' then
-            if exp_norm = x"FF" then
+            if exp_norm = x"FE" then
                 inf_final <= '1';
             else
                 exp_final <= std_logic_vector(unsigned(exp_norm)+1);

@@ -132,7 +132,7 @@ begin
     c3: fp_div_sign_exp port map (sa,sb,exp_a,exp_b,exp_div,sign_div);
     c4: fp_div_mant port map (clk,rst,start_mant,mant_a,mant_b,mant_div,g,r,s,shift,done_mant);
     c5: fp_div_normalize port map (exp_reg, mant_div, shift, g, r, s, exp_norm,mant_norm, zero_norm, inf_norm);
-    
+    c6: fp_pack port map (res_div, sign_reg, exp_norm, mant_norm(22 downto 0), zero_norm, inf_norm,'0');
     start_mant <= start and not busy and not (za or zb or ia or ib or na or nb);
     
     process(clk, rst)

@@ -62,7 +62,7 @@ component lzc is
    );
    end component;
 begin
-  c1: lzc generic map(28) port map (mant_result,count,all_zero);
+  c1: lzc generic map(27) port map (mant_result(26 downto 0),count,all_zero);
   
   process(mant_result, exp_in, count, all_zero)
     variable tmp: unsigned(27 downto 0);
