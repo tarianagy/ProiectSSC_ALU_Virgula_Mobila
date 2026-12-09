@@ -63,6 +63,7 @@ component fp_alu is
         done: out std_logic
         );
 end component;
+
 begin
 c1: fp_alu port map (clk, rst, start_alu, a, b, op, result, done_alu);
 start_alu <= start and not start_prev and not busy;
